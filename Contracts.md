@@ -1,0 +1,83 @@
+# Contracts Overview
+
+Every interface that crosses a **process**, **machine**, or **trust boundary**. If you change anything here, change it in the contract **first**, then in code, then in the tests.
+
+Source of truth in-repo: `docs/CONTRACTS.md`.
+
+![Contracts map](images/contracts-map.png)
+
+<!-- PLACEHOLDER: contracts-map.png -->
+
+---
+
+## Status legend
+
+| Status | Meaning |
+|---|---|
+| `SPEC` | Designed, not yet verified against the real thing |
+| `VERIFIED` | Confirmed against a running service, with a date |
+
+---
+
+## Contract index
+
+| # | Boundary | Transport | Wiki page |
+|---|---|---|---|
+| 1 | Bridge ↔ Kiosk | `ws://127.0.0.1:8777` | [Bridge ↔ Kiosk](Contracts-Bridge-Kiosk) |
+| 2 | Bridge ↔ Audio | `ws://127.0.0.1:8778` | [Bridge ↔ Audio](Contracts-Bridge-Audio) |
+| 3 | Bridge → CodeProject.AI | HTTP `:32168` | [CodeProject.AI](Contracts-CodeProject-AI) |
+| 4 | Bridge → AO via `ao_reach` | HTTP/WS | [AO Reach](Contracts-AO-Reach) |
+| 5 | MCP tools | Hosted HTTP + tunnel | [MCP Tools](Contracts-MCP) |
+| 6 | Audio routing | Decision | [ADR 0001](ADR-0001-Audio-Routing) |
+| 7 | Config schema | YAML | [Configuration](Configuration) |
+| 8 | Attention state machine | Pure logic | [Attention State Machine](Contracts-Attention-State-Machine) |
+| 9 | Kiosk avatar | TalkingHead / HTMLAudio | [Kiosk & Avatar](Kiosk-and-Avatar) |
+
+---
+
+## Shared message envelope
+
+Every local WebSocket message (kiosk and audio), both directions:
+
+```json
+{
+  "v": 1,
+  "id": "msg_01J...",
+  "type": "<type>",
+  "ts": 1754160000000,
+  "turn_id": "t_01J...",
+  "data": {}
+}
+```
+
+- `turn_id` is null outside a turn.
+- `id` is a ULID.
+- Unknown `type` is logged and ignored — never fatal. This is how kiosk and bridge ship independently.
+
+![Message envelope](images/ws-envelope.png)
+
+<!-- PLACEHOLDER: ws-envelope.png -->
+
+---
+
+## Dev-mode LAN exception
+
+During development the bridge may run on the Mac and Pi processes connect over the LAN. This binds to the LAN interface instead of loopback, which **production must never do**.
+
+Three gates, all required:
+
+1. `COMSTAR_ENV=dev`
+2. Config file named `comstar.dev.yaml` (not `comstar.yaml`)
+3. Matching non-empty `dev.lan_token` on every connection
+
+A T0 test asserts `comstar.example.yaml` ships with `dev.bind_lan: false`.
+
+→ [Security](Security) · [Dev Loop](Dev-Loop)
+
+---
+
+## Related pages
+
+- [Architecture](Architecture)
+- [Contributing for Agents](Contributing-for-Agents)
+- [ADR Index](ADR-Index)

@@ -1,0 +1,66 @@
+**COMSTAR AI**
+
+---
+
+**Start here**
+* [Home](Home)
+* [What is COMSTAR](What-is-COMSTAR)
+* [Getting Started](Getting-Started)
+* [Glossary](Glossary)
+
+**Product**
+* [Architecture](Architecture)
+* [Attention Model](Attention-Model)
+* [Hardware](Hardware)
+* [Software Stack](Software-Stack)
+* [Kiosk & Avatar](Kiosk-and-Avatar)
+* [Latency Budget](Latency-Budget)
+* [Privacy Model](Privacy-Model)
+
+**Build & configure**
+* [Installation](Installation)
+* [Configuration](Configuration)
+* [Environment Variables](Environment-Variables)
+* [Repository Layout](Repository-Layout)
+
+**Interfaces**
+* [Contracts Overview](Contracts)
+* [Bridge ↔ Kiosk](Contracts-Bridge-Kiosk)
+* [Bridge ↔ Audio](Contracts-Bridge-Audio)
+* [CodeProject.AI](Contracts-CodeProject-AI)
+* [AO Reach](Contracts-AO-Reach)
+* [MCP Tools](Contracts-MCP)
+* [Attention State Machine](Contracts-Attention-State-Machine)
+
+**Features**
+* [Speech (STT/TTS)](Speech)
+* [Vision & Face Enrollment](Vision-and-Face-Enrollment)
+* [Wake Word](Wake-Word)
+* [MCP Topology](MCP-Topology)
+* [Terminal Control](Terminal-Control)
+* [Google Workspace](Google-Workspace)
+
+**Decisions (ADRs)**
+* [ADR Index](ADR-Index)
+* [0001 Audio Routing](ADR-0001-Audio-Routing)
+* [0002 Render Path](ADR-0002-Render-Path)
+* [0003 Speech on Ada](ADR-0003-Speech-on-Ada)
+* [0004 Terminal Control](ADR-0004-Terminal-Control)
+
+**Operate**
+* [Runbook](Runbook)
+* [Dev Loop](Dev-Loop)
+* [Baselines](Baselines)
+* [Troubleshooting](Troubleshooting)
+* [Security](Security)
+
+**Plan**
+* [Roadmap](Roadmap)
+* [Implementation Plan](Implementation-Plan)
+* [Progress Tracker](Progress-Tracker)
+* [Milestones M0–M9](Milestones)
+
+**Meta**
+* [Contributing for Agents](Contributing-for-Agents)
+* [Credits & Licensing](Credits-and-Licensing)
+* [Image Prompts](IMAGE-PROMPTS)
