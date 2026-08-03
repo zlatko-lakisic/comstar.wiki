@@ -5,7 +5,7 @@
 
 ![COMSTAR hero banner](images/hero-banner.png)
 
-<!-- PLACEHOLDER: hero-banner.png — see IMAGE-PROMPTS.md -->
+<!-- PLACEHOLDER: hero-banner.png -->
 
 **Status:** pre-alpha · **License:** Apache-2.0 · **Platform:** Raspberry Pi 4 · **Brain:** [agentic-orchestration](https://github.com/zlatko-lakisic/agentic-orchestration)
 
@@ -35,7 +35,6 @@ Everything runs on your own hardware. No cloud dependency required for Phase 1.
 | **Operate** | [Runbook](Runbook) · [Dev Loop](Dev-Loop) · [Troubleshooting](Troubleshooting) |
 | **Decide** | [ADR Index](ADR-Index) |
 | **Plan** | [Roadmap](Roadmap) · [Milestones](Milestones) · [Progress Tracker](Progress-Tracker) |
-| **Art** | [IMAGE-PROMPTS](IMAGE-PROMPTS) — Gemini prompts for every wiki image |
 
 ---
 

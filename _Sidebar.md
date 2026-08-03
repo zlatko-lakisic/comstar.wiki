@@ -63,4 +63,3 @@
 **Meta**
 * [Contributing for Agents](Contributing-for-Agents)
 * [Credits & Licensing](Credits-and-Licensing)
-* [Image Prompts](IMAGE-PROMPTS)
