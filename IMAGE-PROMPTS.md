@@ -71,7 +71,6 @@ Priority batch (P0):
 | [first-contact-sequence.md](image-prompts/first-contact-sequence.md) | `images/first-contact-sequence.png` |
 | [getting-started-path.md](image-prompts/getting-started-path.md) | `images/getting-started-path.png` |
 | [glossary-header.md](image-prompts/glossary-header.md) | `images/glossary-header.png` |
-| [google-pairing.md](image-prompts/google-pairing.md) | `images/google-pairing.png` |
 | [hardware-bom.md](image-prompts/hardware-bom.md) | `images/hardware-bom.png` |
 | [hero-banner.md](image-prompts/hero-banner.md) | `images/hero-banner.png` |
 | [installation-flow.md](image-prompts/installation-flow.md) | `images/installation-flow.png` |
