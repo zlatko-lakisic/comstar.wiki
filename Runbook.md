@@ -36,8 +36,12 @@ make deploy
    Once: `bash /opt/comstar/src/scripts/install-pi-session.sh` or `make pi-session`.
 3. **Chromium splash** — `:8769` spinner → live kiosk when bridge is ready.
 
-Restore Pi desktop for debugging: set `autologin-session=LXDE-pi-labwc` in
-`/etc/lightdm/lightdm.conf.d/50-comstar.conf`, then `sudo systemctl restart lightdm`.
+Restore Pi desktop for debugging:
+
+```bash
+sudo cp /etc/lightdm/lightdm.conf.pre-comstar /etc/lightdm/lightdm.conf
+sudo systemctl restart lightdm
+```
 
 ---
 
