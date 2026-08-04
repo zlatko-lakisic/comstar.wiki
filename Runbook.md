@@ -31,15 +31,13 @@ make deploy
 
 1. **Plymouth** — COMSTAR artwork during early boot. Once:
    `sudo bash /opt/comstar/src/scripts/install-plymouth-comstar.sh`
-2. **Blank session** — LightDM autologin + labwc without panels. Once:
-   `bash /opt/comstar/src/scripts/install-pi-session.sh`
-   (and sudo-install the LightDM drop-in if prompted). From the Mac after deploy:
-   `make pi-session` then `make plymouth`.
-3. **Chromium splash** — `comstar-kiosk` opens branded splash with spinner
-   (`:8769`), waits for bridge `boot.txt`, then loads the live kiosk.
+2. **`comstar-labwc` session** — LightDM autologin into labwc **without**
+   `--merge-config` (no `pcmanfm` / `wf-panel`). Dark `swaybg`, then Chromium.
+   Once: `bash /opt/comstar/src/scripts/install-pi-session.sh` or `make pi-session`.
+3. **Chromium splash** — `:8769` spinner → live kiosk when bridge is ready.
 
-Temporary desktop: `systemctl --user stop comstar-kiosk`, restore
-`~/.config/labwc/rc.xml.pre-comstar` if present, re-login.
+Restore Pi desktop for debugging: set `autologin-session=LXDE-pi-labwc` in
+`/etc/lightdm/lightdm.conf.d/50-comstar.conf`, then `sudo systemctl restart lightdm`.
 
 ---
 
