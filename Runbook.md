@@ -27,6 +27,22 @@ make deploy
 
 ---
 
+## Boot sequence (splash → kiosk)
+
+1. **Plymouth** — COMSTAR artwork during early boot. Once:
+   `sudo bash /opt/comstar/src/scripts/install-plymouth-comstar.sh`
+2. **Blank session** — LightDM autologin + labwc without panels. Once:
+   `bash /opt/comstar/src/scripts/install-pi-session.sh`
+   (and sudo-install the LightDM drop-in if prompted). From the Mac after deploy:
+   `make pi-session` then `make plymouth`.
+3. **Chromium splash** — `comstar-kiosk` opens branded splash with spinner
+   (`:8769`), waits for bridge `boot.txt`, then loads the live kiosk.
+
+Temporary desktop: `systemctl --user stop comstar-kiosk`, restore
+`~/.config/labwc/rc.xml.pre-comstar` if present, re-login.
+
+---
+
 ## 1. Enroll a face
 
 → [Vision & Face Enrollment](Vision-and-Face-Enrollment)

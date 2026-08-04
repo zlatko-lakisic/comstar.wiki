@@ -13,10 +13,9 @@
 | Empty / junk STT | STT down, wrong engine, short utterance | Check Ada `/health` or `comstar-stt`; `/tmp/comstar-last-utterance.wav`; raise finalize threshold |
 | Fast speech cut early | VAD silence too aggressive | Raise `COMSTAR_VAD_SILENCE_MS` (e.g. 1200) |
 | Empty STT on Mac | `COMSTAR_STT_URL` unset or STT down | `make stt-dev`, export URL |
-| Wake never fires | Stub model / missing ONNX | Train ONNX, or `COMSTAR_FORCE_WAKE_SCORE`, or inject `WakeWord` via [Admin Console](Admin-Console) |
-| Admin UI 401 | Missing LAN token | `?token=` or `X-Comstar-Lan-Token`; check `admin.env` |
-| Admin logs empty | Old EventSource / no header | Hard-refresh; logs use fetch + token header |
-| Kiosk blank / no WS | Chromium not loading bridge kiosk URL | Confirm `:8776`; restart kiosk; avoid `file://` |
+| Desktop flashes on boot | Session chrome not installed | `make pi-session` / `install-pi-session.sh` + reboot |
+| Rainbow / stock splash | Plymouth not installed | `make plymouth` / `sudo install-plymouth-comstar.sh` + reboot |
+| Kiosk blank / no WS | Chromium not loading kiosk after splash | Confirm bridge `:8776` + splash `:8769`; restart `comstar-kiosk` |
 | Kiosk silent | Bridge down or wrong `bridge=` URL | Check WS `:8777` |
 | Chrome has no camera preview | **Expected** — no webcam tile | Confirm bridge ffmpeg / LED; `COMSTAR_CAMERA_SOURCE` |
 | No greet-by-name | Face not enrolled | `enroll_face.sh` from terminal camera |

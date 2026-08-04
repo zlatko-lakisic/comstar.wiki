@@ -22,6 +22,7 @@ comstar/
 │   │       └── local_ws.dart
 │   ├── audio/                    # Python — wake word, VAD, capture
 │   ├── kiosk/                    # Web — SVG avatar (TalkingHead/GLB planned)
+│   │   └── splash.html           # Boot splash + spinner → live kiosk
 │   └── admin/                    # Ops console static UI (:8781/admin)
 ├── overlays/comstar/             # AO session overlay definitions
 │   ├── agent_providers/
@@ -34,7 +35,10 @@ comstar/
 │   ├── comstar.dev.example.yaml
 │   └── comstar.mac.env.example
 ├── testdata/stt/                 # STT golden + live-bridge fixtures
-├── deploy/systemd/               # User unit files
+├── deploy/
+│   ├── systemd/                  # User unit files
+│   ├── pi-session/               # labwc / LightDM blank-session snippets
+│   └── plymouth/comstar/         # Early-boot Plymouth theme
 ├── scripts/                      # enroll, STT/TTS servers, doctor, wake train
 ├── spike/                        # Throwaway probes (e.g. reach_hello.dart)
 └── vendor/                       # agentic-orchestration (+ reach) submodules

@@ -32,7 +32,8 @@ Hardware and environment facts captured during bring-up (2026-08-01 / 2026-08-02
 |---|---|
 | Distro | Debian 12 Bookworm (Raspberry Pi OS desktop) |
 | Kernel | `6.12.96+rpt-rpi-v8` (after upgrade from 6.6.62) |
-| Desktop | LightDM + labwc (Wayland) |
+| Desktop | LightDM + labwc (Wayland); blank COMSTAR session via `install-pi-session.sh` |
+| Boot UI | Plymouth `comstar` → splash Chromium → live kiosk |
 | Session user | `md-admin` |
 | Timezone | US/Eastern; NTP synced |
 
