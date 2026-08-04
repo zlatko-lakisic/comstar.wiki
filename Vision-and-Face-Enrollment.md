@@ -72,17 +72,24 @@ curl -X POST "http://ai-server.lan:32168/v1/vision/face/recognize" \
 
 ## Identity → session mapping
 
+CPAI returns a biometric **faceId**. When directory resolve is enabled, the bridge
+maps `comstarFaceId` → FreeIPA `uid` / `displayName` (see [Directory Identity](Directory-Identity)).
+
 ```dart
 ReachConnectionConfig(
   headers: {
-    'x-agentic-user-name': recognisedUserId,
-    'x-agentic-session-id': 'comstar-$recognisedUserId',
+    'x-agentic-user-name': resolvedUid,          // FreeIPA uid
+    'x-agentic-session-id': 'comstar-$resolvedUid',
     'x-warpgate-token': token,
   },
 )
 ```
 
-Unrecognised face → guest / restricted overlay depending on `attention.stranger_mode`.
+Unrecognised face or directory miss (when required) → guest / restricted overlay
+depending on `attention.stranger_mode`.
+
+Enrollment: `./scripts/enroll_face.sh <ipa-uid>` verifies FreeIPA and registers
+`comstarFaceId` with CPAI.
 
 ---
 

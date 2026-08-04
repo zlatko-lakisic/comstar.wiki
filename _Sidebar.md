@@ -35,6 +35,7 @@
 **Features**
 * [Speech (STT/TTS)](Speech)
 * [Vision & Face Enrollment](Vision-and-Face-Enrollment)
+* [Directory Identity](Directory-Identity)
 * [Wake Word](Wake-Word)
 * [MCP Topology](MCP-Topology)
 * [Terminal Control](Terminal-Control)
@@ -46,6 +47,7 @@
 * [0002 Render Path](ADR-0002-Render-Path)
 * [0003 Speech on Ada](ADR-0003-Speech-on-Ada)
 * [0004 Terminal Control](ADR-0004-Terminal-Control)
+* [0005 LDAP Identity](ADR-0005-LDAP-Identity)
 
 **Operate**
 * [Runbook](Runbook)

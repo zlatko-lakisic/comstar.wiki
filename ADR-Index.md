@@ -16,6 +16,7 @@ Architecture Decision Records for COMSTAR. Full text also lives in `docs/adr/` i
 | [0002](ADR-0002-Render-Path) | Avatar render path | Accepted (interim) | 2026-08-02 | Local HTMLAudio/SVG now; no streamed frames in Phase 1 |
 | [0003](ADR-0003-Speech-on-Ada) | Speech compute on Ada | Accepted | 2026-08-03 | Prefer Reach `SpeechClient` sidecars; env URL fallback |
 | [0004](ADR-0004-Terminal-Control) | Terminal control | Accepted | 2026-08-03 | Sleep + volume via tunnelled `client.terminal` MCP |
+| [0005](ADR-0005-LDAP-Identity) | FreeIPA identity binding | Accepted | 2026-08-03 | IPA `uid` + `comstarFaceId`; biometrics stay in CPAI |
 
 ---
 

@@ -55,16 +55,18 @@ Details: [Architecture](Architecture) · [Hardware](Hardware) · [Dev Loop](Dev-
 
 ## Identity is load-bearing
 
-Face recognition is not decoration. The `userid` from CodeProject.AI becomes:
+Face recognition is not decoration. The CPAI face id is bound to a FreeIPA
+person (`comstarFaceId` → `uid` — see [Directory identity](Directory-Identity)).
+That **uid** becomes:
 
 ```
-x-agentic-user-name: <userid>
-x-agentic-session-id: comstar-<userid>
+x-agentic-user-name: <uid>
+x-agentic-session-id: comstar-<uid>
 ```
 
-Session memory and knowledge-base scoping are therefore **per person for free**. An unrecognised face opens an anonymous guest session with a restricted overlay.
+Session memory and knowledge-base scoping are therefore **per person for free**. An unrecognised face (or directory miss when required) opens an anonymous guest session with a restricted overlay.
 
-More: [Vision & Face Enrollment](Vision-and-Face-Enrollment) · [Attention Model](Attention-Model).
+More: [Vision & Face Enrollment](Vision-and-Face-Enrollment) · [Directory Identity](Directory-Identity) · [Attention Model](Attention-Model).
 
 ---
 
