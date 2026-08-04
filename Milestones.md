@@ -42,7 +42,7 @@ Key: long-lived ffmpeg grabber · detect/recognize · vote-based identity · fps
 
 **Goal:** CONTRACTS §8 as pure logic with injected clock, 100% branch coverage, all invariants.
 
-Key: sealed events/states · effects as data · effect runner · turn_id · fake-clock timers · [dev console](Dev-Loop#2-the-dev-console).
+Key: sealed events/states · effects as data · effect runner · turn_id · fake-clock timers · [admin console](Admin-Console).
 
 **Exit:** property test 10k sequences · golden scenarios · no await in `handle()` · console walks the ladder.
 

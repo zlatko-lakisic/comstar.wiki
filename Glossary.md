@@ -7,6 +7,7 @@
 | Term | Meaning |
 |---|---|
 | **Ada** | The AI server GPU host (RTX 4000 Ada) running AO + CPAI (+ preferred speech sidecars) |
+| **Admin console** | Always-on ops UI at `:8781/admin` (status, logs, restart, inject in dev) |
 | **AO** | [agentic-orchestration](https://github.com/zlatko-lakisic/agentic-orchestration) — the planner/brain |
 | **AO Reach / `ao_reach`** | Dart client SDK for session overlays + MCP reverse tunnel |
 | **Ambient** | Lowest attention state — wake armed, low-rate vision poll |
@@ -33,6 +34,7 @@
 | **userid** | CodeProject.AI face identity string → AO session header |
 | **VAD** | Voice activity detection — ends utterance after silence |
 | **Wake word** | `hey comstar` openWakeWord model |
+| **X-Comstar-Lan-Token** | Header for admin LAN auth on `:8781/admin` |
 
 ---
 

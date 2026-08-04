@@ -51,6 +51,7 @@
 
 **Operate**
 * [Runbook](Runbook)
+* [Admin Console](Admin-Console)
 * [Dev Loop](Dev-Loop)
 * [Baselines](Baselines)
 * [Troubleshooting](Troubleshooting)

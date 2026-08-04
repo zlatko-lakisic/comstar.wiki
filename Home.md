@@ -86,7 +86,7 @@ See [Roadmap](Roadmap) and [Progress Tracker](Progress-Tracker) for where we are
 - Start processes → [Runbook](Runbook)
 - Mac + Pi loop → [Dev Loop](Dev-Loop)
 - Something broken → [Troubleshooting](Troubleshooting)
-- Inject events without walking into frame → [Dev Loop § Dev console](Dev-Loop#2-the-dev-console)
+- Inject events without walking into frame → [Admin Console](Admin-Console) · [Dev Loop](Dev-Loop#2-the-admin-console)
 
 ---
 

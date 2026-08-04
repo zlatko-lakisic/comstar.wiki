@@ -64,10 +64,12 @@ make kiosk-dev                                        # another terminal
 Inject a fake transcript (dev only):
 
 ```bash
-curl -sS -X POST http://127.0.0.1:8779/inject \
+curl -sS -X POST http://127.0.0.1:8781/admin/inject \
   -H 'content-type: application/json' \
   -d '{"event":"TranscriptReady","text":"What time is it?"}'
 ```
+
+(On LAN-bound admin, also send `X-Comstar-Lan-Token` / `?token=`.)
 
 ---
 

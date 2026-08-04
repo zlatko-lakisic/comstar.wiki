@@ -43,7 +43,7 @@ Host comstar
   LocalForward 9222 127.0.0.1:9222   # Chromium DevTools
   LocalForward 8181 127.0.0.1:8181   # Dart VM service
   LocalForward 5678 127.0.0.1:5678   # Python debugpy
-  LocalForward 8779 127.0.0.1:8779   # COMSTAR dev console / inject
+  LocalForward 8781 127.0.0.1:8781   # COMSTAR admin + Google OAuth
 ```
 
 `ControlPersist` makes every `make` target ~15 ms instead of a full SSH handshake.
@@ -103,13 +103,28 @@ make deploy
 
 ---
 
-## 2. The dev console
+## 2. The admin console
 
-Highest-leverage tool. Bridge serves control on `:8779` (dev mode). Open on the Mac.
+Highest-leverage tool. Full page: [Admin Console](Admin-Console).
 
-**Left:** live state ladder, identity/confidence/votes/TTL, camera thumbnail + YOLO box, mic meter, last transitions, latency spans.
+The bridge always serves **`http://127.0.0.1:8781/admin/`** (production and
+dev). Google OAuth shares `:8781` at `/oauth/google/*`. Open on the Mac:
 
-**Right:** event injection into the same `handle(Event)` entry point as hardware — tagged `src: "injected"`.
+```bash
+make admin    # via LocalForward 8781
+# LAN: http://<pi-ip>:8781/admin/?token=<COMSTAR_ADMIN_TOKEN>
+```
+
+**Status / health:** attention state, identity, session/Reach, kiosk/audio WS,
+sleep, CPU/mem, AO/CPAI probes. Live emblem matches the hallway panel.
+
+**Actions:** restart bridge / audio / kiosk / stt / health / all; sleep / wake;
+reboot (typed confirm).
+
+**Logs:** SSE `journalctl --user` tail (fetch + `X-Comstar-Lan-Token`).
+
+**Dev inject** (only when `COMSTAR_ENV=dev`): synthetic events into the same
+`handle(Event)` entry point as hardware, tagged `src: "injected"`.
 
 | Button | Injects |
 |---|---|
@@ -120,11 +135,11 @@ Highest-leverage tool. Bridge serves control on `:8779` (dev mode). Open on the 
 | Speak… (text box) | `TranscriptReady` — skips mic and STT |
 | Playback ended | `PlaybackEnded` |
 
-Minimal harness today: `POST /inject` — see [Runbook](Runbook#5-dev-event-injection). Full UI is M3.7.
+See [Runbook § Dev event injection](Runbook#5-dev-event-injection).
 
 ![Dev console mock](images/dev-console.png)
 
-<!-- PLACEHOLDER: dev-console.png -->
+<!-- PLACEHOLDER: dev-console.png — update to admin ops UI when regenerating -->
 
 ---
 
@@ -179,7 +194,7 @@ Checks SSH, Pi disk/temp, toolchain versions, CPAI CUDA, AO flags, STT/TTS, came
 
 ## 8. Makefile targets
 
-`doctor` · `dev-full` · `bridge-dev` · `kiosk-dev` · `audio-sync` · `stt-dev` · `deploy` · `rollback` · `logs` · `logs-export` · `console` · `test` · `test-integ` · `test-hw` · `soak` · `wake-sweep` · `latency` · `enroll` · `pi-shell`
+`doctor` · `dev-full` · `bridge-dev` · `kiosk-dev` · `audio-sync` · `stt-dev` · `deploy` · `rollback` · `logs` · `logs-export` · `admin` · `test` · `test-integ` · `test-hw` · `soak` · `wake-sweep` · `latency` · `enroll` · `pi-shell`
 
 ---
 
@@ -203,6 +218,7 @@ Checks SSH, Pi disk/temp, toolchain versions, CPAI CUDA, AO flags, STT/TTS, came
 
 ## Related pages
 
+- [Admin Console](Admin-Console)
 - [Runbook](Runbook)
 - [Security](Security)
 - [Getting Started](Getting-Started)

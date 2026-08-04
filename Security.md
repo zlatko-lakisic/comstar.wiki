@@ -38,7 +38,13 @@ Never bind WebSocket ports to `0.0.0.0` unless **all three** are true:
 
 Production configs must ship with `dev.bind_lan: false`. A T0 test asserts the example production template keeps bind_lan false. The bridge logs a `warn` on every dev-mode start naming the bound interface.
 
-Ports 8777/8778/8779 (and VM service) are subject to the same gates when exposed beyond loopback.
+Ports 8777/8778 (and VM service) are subject to the same gates when exposed beyond loopback.
+
+**Admin HTTP (`:8781`) is gated separately.** Bind LAN with
+`COMSTAR_ADMIN_BIND_LAN` + `COMSTAR_ADMIN_TOKEN` (or `admin.bind_lan` /
+`admin.token`). When LAN-bound, `/admin/*` requires `X-Comstar-Lan-Token` or
+`?token=` except `GET /admin/health` and static assets. `/oauth/google/*` never
+requires the admin token. Details: [Admin Console](Admin-Console).
 
 ![Triple gate diagram](images/security-triple-gate.png)
 
@@ -70,6 +76,7 @@ Ports 8777/8778/8779 (and VM service) are subject to the same gates when exposed
 ## Related pages
 
 - [Privacy Model](Privacy-Model)
+- [Admin Console](Admin-Console)
 - [Dev Loop](Dev-Loop)
 - [Contributing for Agents](Contributing-for-Agents)
 - [Google Workspace](Google-Workspace)

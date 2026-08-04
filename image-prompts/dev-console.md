@@ -1,7 +1,9 @@
 # dev-console.png
 
 **Output file:** `images/dev-console.png`  
-**Title:** Dev console
+**Title:** Admin console (legacy filename)
+
+Prefer regenerating via [admin-console](admin-console.md). Kept so existing wiki image links keep working.
 
 Copy everything inside the fenced block below into Gemini (Imagen). Save the result as `dev-console.png` in the wiki `images/` folder.
 
@@ -18,7 +20,10 @@ Visual style for COMSTAR AI wiki documentation:
 - High resolution, sharp edges, suitable for GitHub wiki (readable at ~900px wide)
 - Leave modest padding around edges; avoid tiny unreadable text
 
-Dev console UI mock: left state ladder lit, camera thumb with YOLO box, mic meter; right injection buttons and TranscriptReady text box; bottom JSONL log. Dark IDE-adjacent chrome.
+Product UI mock of COMSTAR admin dashboard on :8781/admin (ops console, not marketing).
+Top bar with COMSTAR wordmark and amber LAN badge. Left rail with cyan starburst emblem and ENGAGED state.
+Main: HEALTH cards, ACTIONS + DANGER zone, optional amber INJECT panel, large monospace LOGS tail.
+Semantic colors only: cyan healthy, amber degraded/LAN/DEV, red danger. No green.
 
 Avoid: purple gradients, stock "AI brain" tropes, excessive glow bloom, cluttered dashboards, comic-book style, watermarks, illegible micro-text, photoreal private faces, corporate Memphis patterns, cream terracotta aesthetic
 ```

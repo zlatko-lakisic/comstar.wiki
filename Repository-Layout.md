@@ -21,7 +21,8 @@ comstar/
 │   │       ├── vision/
 │   │       └── local_ws.dart
 │   ├── audio/                    # Python — wake word, VAD, capture
-│   └── kiosk/                    # Web — SVG avatar (TalkingHead/GLB planned)
+│   ├── kiosk/                    # Web — SVG avatar (TalkingHead/GLB planned)
+│   └── admin/                    # Ops console static UI (:8781/admin)
 ├── overlays/comstar/             # AO session overlay definitions
 │   ├── agent_providers/
 │   └── mcp_providers/

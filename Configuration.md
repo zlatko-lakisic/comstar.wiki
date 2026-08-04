@@ -52,6 +52,11 @@ attention:
 dev:
   bind_lan: false              # production MUST stay false
   lan_token: ""
+
+# Optional admin console (:8781/admin). Prefer COMSTAR_ADMIN_* env on the Pi.
+# admin:
+#   bind_lan: false
+#   token: ""
 ```
 
 ---
@@ -84,6 +89,9 @@ dev:
 
 LAN WebSocket binding requires **all three** gates: `COMSTAR_ENV=dev`, basename `comstar.dev.yaml`, non-empty `dev.lan_token`. See [Security](Security).
 
+Admin HTTP (`:8781`) binds LAN independently via `COMSTAR_ADMIN_BIND_LAN` +
+`COMSTAR_ADMIN_TOKEN` (or `admin:`). See [Admin Console](Admin-Console).
+
 ---
 
 ## Overlay agents
@@ -99,6 +107,7 @@ LAN WebSocket binding requires **all three** gates: `COMSTAR_ENV=dev`, basename 
 ## Related pages
 
 - [Environment Variables](Environment-Variables)
+- [Admin Console](Admin-Console)
 - [Contracts](Contracts)
 - [Installation](Installation)
 - [Speech](Speech)

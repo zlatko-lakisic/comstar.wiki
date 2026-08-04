@@ -55,7 +55,7 @@ Bring-up bypasses:
 | Method | How |
 |---|---|
 | Force score | `COMSTAR_FORCE_WAKE_SCORE=0.99` |
-| Dev inject | `POST :8779/inject` with `WakeWord` |
+| Dev inject | `POST :8781/admin/inject` with `WakeWord` (`COMSTAR_ENV=dev`) |
 | Config / logs | see [Runbook](Runbook) |
 
 ---

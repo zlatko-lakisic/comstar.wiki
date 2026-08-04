@@ -94,12 +94,27 @@ Confirm bridge logs `speech_reach` vs `speech_fallback`.
 
 ---
 
-## 5. Dev event injection
+## 5. Admin console and event injection
 
-When `COMSTAR_ENV=dev`, bridge serves **POST http://127.0.0.1:8779/inject**:
+Full page: [Admin Console](Admin-Console).
 
-```json
-{"event": "TranscriptReady", "text": "What time is it?"}
+Heal / liveness (no token):
+
+```bash
+curl -sS http://127.0.0.1:8781/admin/health
+# alias: http://127.0.0.1:8781/health
+```
+
+Ops UI: `make admin` → `http://127.0.0.1:8781/admin/` (needs
+`LocalForward 8781`). LAN: `http://<pi-ip>:8781/admin/?token=<token>`.
+
+When `COMSTAR_ENV=dev`, inject via **POST `/admin/inject`**:
+
+```bash
+curl -sS -X POST http://127.0.0.1:8781/admin/inject \
+  -H 'content-type: application/json' \
+  -H 'X-Comstar-Lan-Token: <token>' \
+  -d '{"event": "TranscriptReady", "text": "What time is it?"}'
 ```
 
 Supported: `PersonDetected`, `PersonAbsent`, `FaceRecognized`, `FaceUnknown`, `WakeWord`, `SpeechStart`, `SpeechEnd`, `TranscriptReady`, `ResponseReady`, `PlaybackEnded`, `Tick`, `AttentionError`, `VisionDegraded`, `VisionRecovered`.
@@ -147,7 +162,8 @@ make logs
 |---|---|---|
 | Bridge WS (kiosk) | `127.0.0.1:8777` | kiosk connects, `ready` logged |
 | Bridge WS (audio) | `127.0.0.1:8778` | audio connects |
-| Dev inject | `127.0.0.1:8779` | dev only |
+| Admin + OAuth | `127.0.0.1:8781` | `GET /admin/health`; UI at `/admin/`; OAuth at `/oauth/google/*` |
+| Dev inject | `127.0.0.1:8781/admin/inject` | `COMSTAR_ENV=dev` only |
 | STT | Ada `:8090` or local | `/health`; log `speech_reach` vs `speech_fallback` |
 | TTS | Ada `:8091` or local | `/health` or POST `/v1/audio/speech` |
 | AO Reach | `10.0.10.16:8765` | `spike/reach_hello.dart` |
@@ -169,6 +185,7 @@ make logs
 
 ## Related pages
 
+- [Admin Console](Admin-Console)
 - [Installation](Installation)
 - [Configuration](Configuration)
 - [Dev Loop](Dev-Loop)

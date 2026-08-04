@@ -2,7 +2,7 @@
 
 Single place to track Phase 1 progress. Source: `docs/IMPLEMENTATION_TRACKER.md` (update that file in-repo; mirror here when status changes).
 
-**Last mirrored:** 2026-08-03
+**Last mirrored:** 2026-08-04
 
 ![Progress dashboard](images/progress-dashboard.png)
 
@@ -20,6 +20,7 @@ Single place to track Phase 1 progress. Source: `docs/IMPLEMENTATION_TRACKER.md`
 | Vision | CodeProject.AI `10.0.10.16:32168` GPU |
 | AO Reach | `10.0.10.16:8765` v1.27.4 — greeter + voice live PASS |
 | Speech | Prefer Reach; on-Pi STT/TTS as fallback |
+| Admin | Always-on `:8781/admin` (status, logs SSE, restart, sleep, LAN token); see [Admin Console](Admin-Console) |
 | Tests | Dart + Python unit green on Mac; live STT gate needs more bridge fixtures |
 
 ---

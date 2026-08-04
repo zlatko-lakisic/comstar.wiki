@@ -32,6 +32,7 @@ Source of truth in-repo: `docs/CONTRACTS.md`.
 | 7 | Config schema | YAML | [Configuration](Configuration) |
 | 8 | Attention state machine | Pure logic | [Attention State Machine](Contracts-Attention-State-Machine) |
 | 9 | Kiosk avatar | TalkingHead / HTMLAudio | [Kiosk & Avatar](Kiosk-and-Avatar) |
+| 10 | Admin console + OAuth | HTTP `:8781` | [Admin Console](Admin-Console) |
 
 ---
 
@@ -76,8 +77,23 @@ A T0 test asserts `comstar.example.yaml` ships with `dev.bind_lan: false`.
 
 ---
 
+## Admin console (`:8781/admin`) — VERIFIED 2026-08-04
+
+Always-on HTTP in the bridge. Path split: `/admin/*` (ops), `/oauth/google/*`
+(Desktop OAuth, no admin token), `/health` → `/admin/health`.
+
+LAN bind for admin is **independent** of the WS triple-gate
+(`COMSTAR_ADMIN_BIND_LAN` + `COMSTAR_ADMIN_TOKEN`, or `admin:` in YAML). When
+LAN-bound with a token, `/admin/*` needs `X-Comstar-Lan-Token` or `?token=`
+except `GET /admin/health` and static assets (`.js`/`.css`/`.svg`/…).
+
+Full route table and Warpgate notes: [Admin Console](Admin-Console).
+
+---
+
 ## Related pages
 
 - [Architecture](Architecture)
+- [Admin Console](Admin-Console)
 - [Contributing for Agents](Contributing-for-Agents)
 - [ADR Index](ADR-Index)
