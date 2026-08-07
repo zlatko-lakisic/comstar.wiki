@@ -94,9 +94,10 @@ When LAN-bound, the UI shows a permanent amber LAN badge and rule.
 | Top bar | Brand, hostname, LOOPBACK/LAN badge, DEV badge, uptime, live poll dot, clock |
 | Left rail | Live emblem (actual attention state), userid, session/reach/sleep/uptime |
 | Health | AO, CPAI, STT, kiosk, audio cards + CPU/mem |
-| Ops tabs | **Actions** · **Road VPN** · **Logs** (same panel) |
+| Ops tabs | **Actions** · **Road VPN** · **Network** · **Logs** (same panel) |
 | Actions | Restart units, sleep/wake; danger zone: restart all / reboot |
 | Road VPN | Phone-home OpenVPN/L2TP status, credentials, connect/heal (ADR 0011) |
+| Network | Wi‑Fi scan/connect + ethernet/wlan DHCP or static IPv4 (ADR 0012) |
 | Inject | Dev only (`COMSTAR_ENV=dev`): synthetic attention events |
 | Logs | Live JSONL tail (Ops → Logs tab): unit filter, text filter, pause, wrap, download |
 
