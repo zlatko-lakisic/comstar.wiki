@@ -1,6 +1,6 @@
 # Contracts — AO Reach
 
-**Status:** VERIFIED — AO v1.27.4 at `http://10.0.10.16:8765` with overlay + MCP tunnel (2026-08-02). Speech prefer path requires AO ≥ 1.28 / Reach ≥ 0.2.
+**Status:** VERIFIED — Ada AO at `https://10.0.10.16:8765` with **mTLS** (AO ≥ 1.29 / vendor Reach ≥ 0.4.1). Cleartext HTTP disabled on that host. Speech prefer path requires AO ≥ 1.28 / Reach ≥ 0.2; mTLS requires Reach ≥ 0.4.
 
 ![AO Reach session](images/contract-ao-reach.png)
 
@@ -10,22 +10,33 @@
 
 ## Connection
 
+When `orchestration.mtls.enabled` is true, `base_url` must be `https://…` and
+session open passes `ReachMtlsConfig(materialDir: …)`. Fail closed if PEMs are
+missing. Warpgate `orchestration.token` is optional / transitional for non-mTLS
+hosts. Speech sidecars remain cleartext HTTP.
+
 ```dart
 await bridge.start(
   config: ReachConnectionConfig(
-    baseUrl: cfg.orchestration.baseUrl,
+    baseUrl: cfg.orchestration.baseUrl, // https://… when mtls.enabled
     headers: {
       'x-agentic-user-name': identity.userid,
       'x-agentic-session-id': 'comstar-${identity.userid}',
-      'x-warpgate-token': cfg.orchestration.token,
+      // optional transitional: 'x-warpgate-token': cfg.orchestration.token,
     },
     ttlSeconds: cfg.orchestration.ttlSeconds,
     // speechToken: optional from COMSTAR_SPEECH_TOKEN
+    mtls: cfg.orchestration.mtls.enabled
+        ? ReachMtlsConfig(materialDir: cfg.orchestration.mtls.resolvedMaterialDir())
+        : null,
   ),
   overlayRoot: cfg.orchestration.overlayRoot,
   mcpBootstrap: ComstarMcpBootstrap(cfg),
 );
 ```
+
+Enroll once via Admin **AO pairing** or `make ao-mtls-enroll` ([ADR 0013](ADR-0013-AO-mTLS-Ada)).
+Material: `~/.local/share/comstar/ao-mtls/` (`cert.pem`, `key.pem`, `ca.pem`, `meta.json`).
 
 ---
 
@@ -97,3 +108,5 @@ Live timings observed: greeter ~0.85 s, voice_responder ~1.0 s (2026-08-02).
 - [MCP Topology](MCP-Topology)
 - [Google Workspace](Google-Workspace)
 - [Contracts — MCP](Contracts-MCP)
+- [Admin Console](Admin-Console) — AO pairing
+- [ADR 0013](ADR-0013-AO-mTLS-Ada)

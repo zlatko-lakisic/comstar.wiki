@@ -24,6 +24,7 @@ Device and speech routing are often set via the environment so the same binary w
 | `COMSTAR_ENV` | Dev mode gate | `dev` required for WS LAN bind / inject |
 | `COMSTAR_ADMIN_BIND_LAN` | Bind admin HTTP (`:8781`) to `0.0.0.0` | `1` on Pi when LAN ops UI needed |
 | `COMSTAR_ADMIN_TOKEN` | Admin LAN token (`X-Comstar-Lan-Token`) | Prefer `~/.config/comstar/admin.env` |
+| `COMSTAR_HOTSPOT` | Offline SoftAP when no uplink | `0` to disable ([ADR 0014](ADR-0014-Fallback-Hotspot)) |
 | `COMSTAR_OAUTH_BIND_LAN` | Allow Google OAuth listener on LAN | when redirect base is a LAN/public host |
 | `COMSTAR_DATA_DIR` | Override data root | Google tokens under `…/google/<userid>.json` |
 | `COMSTAR_FORCE_WAKE_SCORE` | Bypass wake model for bring-up | e.g. `0.99` |

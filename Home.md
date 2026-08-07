@@ -83,6 +83,7 @@ See [Roadmap](Roadmap) and [Progress Tracker](Progress-Tracker) for where we are
 ## Quick links for operators
 
 - Enroll a face → [Vision & Face Enrollment](Vision-and-Face-Enrollment)
+- Pair orchestration (mTLS) → [Admin Console](Admin-Console) · [ADR 0013](ADR-0013-AO-mTLS-Ada)
 - Start processes → [Runbook](Runbook)
 - Mac + Pi loop → [Dev Loop](Dev-Loop)
 - Something broken → [Troubleshooting](Troubleshooting)

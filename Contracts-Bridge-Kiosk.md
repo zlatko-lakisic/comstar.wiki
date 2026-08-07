@@ -23,6 +23,7 @@ Envelope: [Contracts Overview](Contracts#shared-message-envelope).
 | `listening` | `{active, level?}` | Show/hide listening indicator; `level` 0–1 for mic meter. |
 | `thinking` | `{active}` | Orchestration in flight. |
 | `pairing.qr` | `{active, url?, userCode?, qrSvg?}` | OAuth device-code QR overlay. `active:false` clears. |
+| `admin.qr` | `{active, url?, qrSvg?, ip?, iface?, port?, type?, hotspot?, ssid?}` | Debug / SoftAP admin QR (`http://<ip>:8781/admin/?token=…`). Prefer ethernet, then Wi‑Fi client, then hotspot `10.87.65.1`. When `hotspot` is true, show `ssid` under the QR. `active:false` clears. Never log the token. ([ADR 0014](ADR-0014-Fallback-Hotspot)) |
 | `error` | `{code, message}` | Non-fatal error affordance. |
 | `config` | `{avatarUrl, mood, cameraPose}` | Sent once on connect. |
 

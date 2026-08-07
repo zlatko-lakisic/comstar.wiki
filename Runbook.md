@@ -145,6 +145,36 @@ Injected events log `src: injected`.
 
 ---
 
+## 5b. AO mTLS pairing
+
+Ada serves HTTPS + client certs on `:8765`. After deploy:
+
+1. Mint a one-time enroll token on Ada.
+2. Admin → Ops → **AO pairing**, or headless:
+
+```bash
+make ao-mtls-enroll TOKEN=<one-time>   # on the Pi / via SSH
+```
+
+3. Confirm `orchestration.base_url: https://10.0.10.16:8765` and
+   `orchestration.mtls.enabled: true`.
+4. Restart bridge; sessions should log mTLS on open.
+
+Material: `~/.local/share/comstar/ao-mtls/` — never commit. Server cert must
+include an IP SAN when connecting by address. Details: [ADR 0013](ADR-0013-AO-mTLS-Ada),
+[Admin Console](Admin-Console).
+
+---
+
+## 5c. Offline SoftAP
+
+If the Pi has no ethernet and no Wi‑Fi client, SoftAP `COMSTAR-<hostname>`
+comes up at `10.87.65.1`. Join that SSID, then open Admin via the kiosk QR
+(or `http://10.87.65.1:8781/admin/?token=…`). Disable: `COMSTAR_HOTSPOT=0`.
+[ADR 0014](ADR-0014-Fallback-Hotspot).
+
+---
+
 ## 6. Rollback
 
 Symlinked releases ([Dev Loop § Deploy layout](Dev-Loop#9-deploy-layout-on-the-pi)):
@@ -184,7 +214,7 @@ make logs
 | Dev inject | `127.0.0.1:8781/admin/inject` | `COMSTAR_ENV=dev` only |
 | STT | Ada `:8090` or local | `/health`; log `speech_reach` vs `speech_fallback` |
 | TTS | Ada `:8091` or local | `/health` or POST `/v1/audio/speech` |
-| AO Reach | `10.0.10.16:8765` | `spike/reach_hello.dart` |
+| AO Reach | `https://10.0.10.16:8765` | mTLS enrolled; Admin AO pairing probe / `GET /admin/api/ao_mtls` |
 | CodeProject.AI | `10.0.10.16:32168` | `scripts/verify_cpai.sh` |
 
 ---

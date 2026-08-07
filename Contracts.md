@@ -77,7 +77,7 @@ A T0 test asserts `comstar.example.yaml` ships with `dev.bind_lan: false`.
 
 ---
 
-## Admin console (`:8781/admin`) — VERIFIED 2026-08-04
+## Admin console (`:8781/admin`) — VERIFIED 2026-08-07
 
 Always-on HTTP in the bridge. Path split: `/admin/*` (ops), `/oauth/google/*`
 (Desktop OAuth, no admin token), `/health` → `/admin/health`.
@@ -87,7 +87,13 @@ LAN bind for admin is **independent** of the WS triple-gate
 LAN-bound with a token, `/admin/*` needs `X-Comstar-Lan-Token` or `?token=`
 except `GET /admin/health` and static assets (`.js`/`.css`/`.svg`/…).
 
+Ops APIs include `/admin/api/road`, `/admin/api/network`, `/admin/api/ao_mtls`.
+AO health probe uses mTLS client material when enabled. Offline SoftAP feeds
+`admin.qr` with `hotspot` / `ssid` ([ADR 0014](ADR-0014-Fallback-Hotspot)).
+
 Full route table and Warpgate notes: [Admin Console](Admin-Console).
+
+AO Reach session contract (HTTPS + mTLS): [Contracts — AO Reach](Contracts-AO-Reach).
 
 ---
 

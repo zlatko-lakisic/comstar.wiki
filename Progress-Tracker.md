@@ -2,7 +2,7 @@
 
 Single place to track Phase 1 progress. Source: `docs/IMPLEMENTATION_TRACKER.md` (update that file in-repo; mirror here when status changes).
 
-**Last mirrored:** 2026-08-04
+**Last mirrored:** 2026-08-07
 
 ![Progress dashboard](images/progress-dashboard.png)
 
@@ -16,11 +16,11 @@ Single place to track Phase 1 progress. Source: `docs/IMPLEMENTATION_TRACKER.md`
 |---|---|
 | Active milestone | **M4 / M7 / M8 hardware gates** (software path largely wired) |
 | Overall Phase 1 | ~75% |
-| Board | Pi 4B 4GB — SSH Host `comstar` |
+| Board | Pi 4B 4GB — SSH Host `comstar` / `comstar-lan` |
 | Vision | CodeProject.AI `10.0.10.16:32168` GPU |
-| AO Reach | `10.0.10.16:8765` v1.27.4 — greeter + voice live PASS |
+| AO Reach | `https://10.0.10.16:8765` — mTLS enrolled (Reach ≥ 0.4.1 / AO ≥ 1.29) |
 | Speech | Prefer Reach; on-Pi STT/TTS as fallback |
-| Admin | Always-on `:8781/admin` (status, logs SSE, restart, sleep, LAN token); see [Admin Console](Admin-Console) |
+| Admin | `:8781/admin` — Actions, AO pairing, Road VPN, Network, Logs; SoftAP offline QR |
 | Tests | Dart + Python unit green on Mac; live STT gate needs more bridge fixtures |
 
 ---

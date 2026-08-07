@@ -48,6 +48,15 @@
 * [0003 Speech on Ada](ADR-0003-Speech-on-Ada)
 * [0004 Terminal Control](ADR-0004-Terminal-Control)
 * [0005 LDAP Identity](ADR-0005-LDAP-Identity)
+* [0006 House Presence](ADR-0006-House-Presence-HA)
+* [0007 Full-Duplex AEC](ADR-0007-Full-Duplex-AEC)
+* [0008 TTS Engine](ADR-0008-TTS-Engine)
+* [0009 Proactivity](ADR-0009-Proactivity)
+* [0010 Text Channel](ADR-0010-Text-Channel)
+* [0011 Road VPN](ADR-0011-Road-VPN)
+* [0012 Admin Network](ADR-0012-Admin-Network)
+* [0013 AO mTLS](ADR-0013-AO-mTLS-Ada)
+* [0014 Fallback Hotspot](ADR-0014-Fallback-Hotspot)
 
 **Operate**
 * [Runbook](Runbook)

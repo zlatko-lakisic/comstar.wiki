@@ -21,8 +21,10 @@ Upstream dependencies (AO, Reach, CPAI, openWakeWord, etc.) have their own polic
 - Tokens, API keys, OAuth client secrets
 - Real `config/comstar.yaml` / `comstar.dev.yaml`
 - `config/comstar.mac.env`
+- AO mTLS PEMs under `~/.local/share/comstar/ao-mtls/`
 - Face images used for enrollment (prefer gitignore)
 - Google refresh tokens under `~/.local/share/comstar/google/`
+- Road VPN secrets under `~/.local/share/comstar/road/`
 
 Use `.example` / `.example.yaml` templates only.
 
@@ -62,6 +64,23 @@ requires the admin token. Details: [Admin Console](Admin-Console).
 | Speech PCM | LAN only in Phase 1 — same boundary as CPAI |
 
 → [Privacy Model](Privacy-Model) · [Contracts — MCP](Contracts-MCP)
+
+---
+
+## AO mTLS material
+
+When `orchestration.mtls.enabled`, client PEMs live under
+`~/.local/share/comstar/ao-mtls/` (`0600`). Never commit them. Enroll from
+Admin **AO pairing** or `make ao-mtls-enroll`. Sessions fail closed if material
+is missing. Speech sidecars stay cleartext HTTP on the LAN.
+→ [ADR 0013](ADR-0013-AO-mTLS-Ada)
+
+---
+
+## Offline SoftAP
+
+Open SoftAP `COMSTAR-<hostname>` only while the Pi has no uplink. Admin token
+still required. → [ADR 0014](ADR-0014-Fallback-Hotspot)
 
 ---
 

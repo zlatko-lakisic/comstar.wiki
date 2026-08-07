@@ -14,11 +14,16 @@ Annotated template: `config/comstar.example.yaml` in the repo.
 
 ```yaml
 orchestration:
-  base_url: http://10.0.10.16:8765
-  token: ""                    # x-warpgate-token — never commit
+  base_url: https://10.0.10.16:8765   # https required when mtls.enabled
+  token: ""                           # optional x-warpgate-token (non-mTLS hosts)
   ttl_seconds: 3600
   timeout_seconds: 15
   overlay_root: ./overlays/comstar
+  mtls:
+    enabled: true
+    # material_dir: ~/.local/share/comstar/ao-mtls
+    client_name: comstar-ai            # CN on enroll; default hostname
+    trust_enrollment_ca: true          # TOFU on first pair
 
 vision:
   codeproject_url: http://10.0.10.16:32168
@@ -74,6 +79,10 @@ dev:
 | `audio.vad_silence_ms` | 300 ≤ x ≤ 2000 |
 | `audio.followup_window_seconds` | 0 ≤ x ≤ 30 |
 | `orchestration.timeout_seconds` | 5 ≤ x ≤ 60 |
+| `orchestration.mtls.enabled` | when true, `base_url` must be `https://…` |
+| `orchestration.mtls.material_dir` | optional; default `~/.local/share/comstar/ao-mtls` |
+| `orchestration.mtls.client_name` | optional CN for enroll (default hostname) |
+| `orchestration.mtls.trust_enrollment_ca` | default true (TOFU on first enroll) |
 | `attention.stranger_mode` | `restricted` \| `greet` \| `ignore` |
 | `avatar.render` | `local` \| `streamed` |
 
@@ -91,6 +100,12 @@ LAN WebSocket binding requires **all three** gates: `COMSTAR_ENV=dev`, basename 
 
 Admin HTTP (`:8781`) binds LAN independently via `COMSTAR_ADMIN_BIND_LAN` +
 `COMSTAR_ADMIN_TOKEN` (or `admin:`). See [Admin Console](Admin-Console).
+
+AO mTLS: enroll from Admin **AO pairing** or `make ao-mtls-enroll TOKEN=…`.
+Never commit PEMs under `ao-mtls/`. See [ADR 0013](ADR-0013-AO-mTLS-Ada).
+
+Offline SoftAP when no uplink: disable with `COMSTAR_HOTSPOT=0`
+([ADR 0014](ADR-0014-Fallback-Hotspot)).
 
 ---
 

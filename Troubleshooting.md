@@ -27,10 +27,12 @@
 | Avatar stutters on Pi | Heavy render | Drop resolution / keep 2D SVG; measure fps before streaming |
 | Lip-sync drifts | TTS timing | Prefer shared HTMLAudio clock (ADR 0001) |
 | STT hallucinates | Engine / VAD | Check Reach vs fallback; score with **bridge** fixtures |
-| AO timeout / overlay missing | Server unreachable or relative overlay path | Check `:8765`; run from repo root |
+| AO timeout / overlay missing | Server unreachable, relative overlay path, or mTLS not paired | Check `https://…:8765`; enroll AO pairing; run from repo root |
+| Admin QR missing offline | No uplink and hotspot disabled | Unset `COMSTAR_HOTSPOT=0`; join SoftAP SSID then scan |
 | Google tools missing | Not paired / guest / soft-skip | Say “connect my Google”; check env + tokens |
 | Pairing QR never shows | Kiosk outdated / message dropped | Redeploy kiosk; log `google_pairing_start` |
 | Span numbers nonsense | NTP drift | `make doctor` clock-skew check |
+| Road VPN red at home | Expected until UI showed at-home | Gray **At home** means VPN idle by design |
 
 ---
 
