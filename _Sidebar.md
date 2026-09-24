@@ -57,6 +57,8 @@
 * [0012 Admin Network](ADR-0012-Admin-Network)
 * [0013 AO mTLS](ADR-0013-AO-mTLS-Ada)
 * [0014 Fallback Hotspot](ADR-0014-Fallback-Hotspot)
+* [0015 Native Channels](ADR-0015-Native-Channels)
+* [0016 Nextcloud](ADR-0016-Nextcloud)
 
 **Operate**
 * [Runbook](Runbook)

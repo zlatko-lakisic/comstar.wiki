@@ -26,6 +26,8 @@ Architecture Decision Records for COMSTAR. Full text also lives in `docs/adr/` i
 | [0012](ADR-0012-Admin-Network) | Admin host network | Accepted | 2026-08-07 | Wi‑Fi + IPv4 via whitelisted nmcli |
 | [0013](ADR-0013-AO-mTLS-Ada) | AO Reach mTLS | Accepted | 2026-08-07 | HTTPS + client certs; Admin AO pairing |
 | [0014](ADR-0014-Fallback-Hotspot) | Offline SoftAP | Accepted | 2026-08-07 | `COMSTAR-<host>` open AP at `10.87.65.1` |
+| [0015](ADR-0015-Native-Channels) | Native multi-channel | Accepted | 2026-08-07 | TG + WA Cloud + signal-cli; QR pairing; no OpenClaw |
+| [0016](ADR-0016-Nextcloud) | Nextcloud productivity | Accepted (spike) | 2026-08-07 | Tunnel MCP complements Google accounts |
 
 ---
 
